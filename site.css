@@ -61,7 +61,8 @@
 .mode.lavender{background:linear-gradient(145deg,#f3edff,var(--lavender));border-color:#c8b1ed}
 .touch-section{background:radial-gradient(ellipse at 0 0,#c6eddd,transparent 65%),radial-gradient(ellipse at 100% 100%,#e6d9f2,transparent 65%),#fff8e8}
 .contact-band{background:linear-gradient(135deg,#e3f5e8,#c7e8d8)}
-.footer .serviciotech-link{width:4.8em}
+.footer-credit{margin:18px 0 0;text-align:center;font-size:.6875rem;line-height:1.5;color:var(--muted)}
+.footer-credit .serviciotech-link{width:2.75rem;padding-block:5px}
 @media(max-width:650px){.hero-grid>div:first-child{min-width:0;width:100%;text-align:center}.hero h1,.hero-copy{margin-inline:auto}.hero .actions,.hero .store-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:390px;margin-inline:auto}.hero .actions{align-items:stretch}.hero .actions .pill{min-width:0;min-height:54px;padding:12px 10px;font-size:15px}.hero .availability{text-align:center}}
 .collection-jump{display:inline-flex;align-items:center;gap:12px;margin-top:26px;min-height:44px;font-size:16px;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}
 .collection-section{background:radial-gradient(ellipse at 100% 55%,#d18a6512,transparent 55%),linear-gradient(180deg,var(--paper),#eaf5e9 68%,var(--paper));border-block:1px solid var(--line)}
