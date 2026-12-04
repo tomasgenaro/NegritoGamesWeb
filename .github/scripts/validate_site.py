@@ -16,6 +16,7 @@ ASSETS = {
     "google-play-wordmark.png", "my-gummy-static-poses.png", "negrito-games.png",
     "serviciotech-logo.png", "toony-gummy.png", "toony-icon.png",
     *(f"gummy-{color}.png" for color in ("menta", "rosa", "miel", "lavanda")),
+    *(f"{color}-ojos.png" for color in ("menta", "rosa", "lavanda")),
     *(f"play-{mode}.webp" for mode in ("libre", "foco", "ordenar", "rush")),
 }
 REQUIRED = PAGES | {"robots.txt", "sitemap.xml", "site.css", ".nojekyll"} | {
