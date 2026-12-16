@@ -13,6 +13,9 @@ PAGES = {"index.html", "en/index.html", "404.html", "toony-gummy/privacidad/inde
 GOOGLE = "google2bee343108f64c7d.html"
 ASSETS = {
     "Fredoka.ttf", "OFL.txt", "app-store-icon.png", "card-back.webp", "card-menta.webp",
+    "chest-daily.webp", "chest-daily-lid.webp", "chest-weekly.webp", "chest-weekly-lid.webp",
+    "sky-peach.webp", "sky-mint.webp", "sky-lavender.webp",
+    *(f"goal-{kind}.webp" for kind in ("free", "long_chain", "specials", "focus", "sort", "rush", "my_gummy", "days")),
     "google-play-wordmark.png", "my-gummy-static-poses.png", "negrito-games.png",
     "serviciotech-logo.png", "toony-gummy.png", "toony-icon.png",
     *(f"gummy-{color}.png" for color in ("menta", "rosa", "miel", "lavanda")),
@@ -49,11 +52,12 @@ def public_files(root, *, obsolete=()):
 
 
 TAGS = set("html head meta title link body a span img header nav main section div h1 h2 h3 "
-           "p b em br ul li article figure details summary footer svg path".split())
+           "p b em br ul li article figure details summary footer svg path input label".split())
 ATTRS = {
     "html": {"lang"}, "meta": {"name", "content", "charset", "property", "http-equiv"},
     "link": {"rel", "href", "type", "hreflang"}, "a": {"href", "target", "rel", "lang", "hreflang"},
     "img": {"src", "alt", "width", "height", "loading", "decoding"},
+    "input": {"type", "name", "checked"},
     "svg": {"width", "height", "viewbox", "fill"},
     "path": {"d", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"},
 }
@@ -64,6 +68,8 @@ def validate_tag(tag, attrs):
     a = dict(attrs)
     if tag not in TAGS or len(a) != len(attrs) or a.keys() - GLOBAL - ATTRS.get(tag, set()):
         raise ValueError(f"Unexpected element or attribute on <{tag}>")
+    if tag == "input" and (a.get("type") != "radio" or a.get("name") not in {"sky", "effect"}):
+        raise ValueError("Only the two My Gummy preview radio groups are allowed")
     if "http-equiv" in a and (a["http-equiv"].lower() != "content-security-policy" or a.get("content") != CSP):
         raise ValueError("Unexpected http-equiv directive")
     if tag == "link" and a.get("rel") not in {"stylesheet", "icon", "canonical", "alternate"}:
