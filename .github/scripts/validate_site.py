@@ -13,7 +13,7 @@ PAGES = {"index.html", "en/index.html", "404.html", "toony-gummy/privacidad/inde
 GOOGLE = "google2bee343108f64c7d.html"
 ASSETS = {
     "Fredoka.ttf", "OFL.txt", "app-store-icon.png", "card-back.webp", "card-menta.webp",
-    "chest-daily-open.webp", "chest-weekly-open.webp",
+    "chest-daily-open.webp", "chest-weekly-open.webp", "negrito-puppy.webp",
     "sky-peach.webp", "sky-mint.webp", "sky-lavender.webp",
     *(f"goal-{kind}.webp" for kind in ("free", "long_chain", "specials", "focus", "sort", "rush", "my_gummy", "days")),
     "google-play-wordmark.png", "my-gummy-static-poses.png", "negrito-games.png",
