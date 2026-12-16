@@ -1,4 +1,5 @@
 """Validate the static Pages checkout and enumerate only its public files."""
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -22,11 +23,15 @@ ASSETS = {
     *(f"{color}-ojos.png" for color in ("menta", "rosa", "miel", "lavanda")),
     *(f"play-{mode}.webp" for mode in ("libre", "foco", "ordenar", "rush")),
 }
-REQUIRED = PAGES | {"robots.txt", "sitemap.xml", "site.css", ".nojekyll"} | {
+APP_LINKS = ".well-known/assetlinks.json"
+# Review the package, relation and signing fingerprints before rotating this pin.
+APP_LINKS_SHA256 = "182ae44e9d6136efc7232a3dcee903685811fdedf4302396e97c7eba91fb7868"
+REQUIRED = PAGES | {"robots.txt", "sitemap.xml", "site.css", ".nojekyll", APP_LINKS} | {
     "assets/" + name for name in ASSETS
 }
-PUBLIC = REQUIRED | {"CNAME", GOOGLE, ".well-known/assetlinks.json"}
-REPO_ONLY = {".github/scripts/validate_site.py", ".github/workflows/site-security.yml"}
+PUBLIC = REQUIRED | {"CNAME", GOOGLE}
+REPO_ONLY = {".github/scripts/validate_site.py", ".github/scripts/test_validate_site.py",
+             ".github/workflows/site-security.yml"}
 
 
 def public_files(root, *, obsolete=()):
@@ -121,6 +126,13 @@ def validate_site(root):
     missing = REQUIRED - {p.relative_to(root).as_posix() for p in files}
     if missing:
         raise ValueError(f"Missing public files: {sorted(missing)}")
+    association = (root / APP_LINKS).read_bytes().replace(b"\r\n", b"\n")
+    if sha256(association).hexdigest() != APP_LINKS_SHA256:
+        raise ValueError(f"Review changes to {APP_LINKS} before publishing")
+    # Pages may remove CNAME. Never recreate it during a build.
+    cname = root / "CNAME"
+    if cname.exists() and cname.read_text(encoding="ascii").removesuffix("\n") != "www.negritogames.com.ar":
+        raise ValueError("Unexpected CNAME")
     for name in sorted(PAGES):
         parser = PageSecurity()
         try:
