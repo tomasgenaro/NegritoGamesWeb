@@ -440,3 +440,50 @@
   .hero-play{justify-self:center}.menta-hero .hero-copy{font-size:18px;max-width:32ch}
   .hero-more .store-platforms{margin-inline:auto}.hero-more .collection-jump{margin-top:17px}
 }
+
+/* The Star Trail and the two seven-day events are illustrations, not controls. */
+.reward-guide{text-align:center;padding-bottom:clamp(56px,7vw,96px)}
+.reward-guide h2{font-size:clamp(30px,3.6vw,46px);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+.reward-guide p{margin:0 auto;max-width:56ch;text-wrap:balance}
+.trail-sky{
+  padding:clamp(32px,4vw,54px) 5%;border-radius:var(--radius);color:#fffaf0;
+  background:linear-gradient(160deg,#262359db,#443681d9),url('assets/sky-lavender.webp') center 42%/cover
+}
+.trail-sky h2{color:#fff0b5}
+.trail-stops{list-style:none;padding:0;margin:32px auto;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.trail-stops:before{content:"";position:absolute;inset:31px 12.5% auto;border-top:3px dotted #ffefb585}
+.trail-stops li{display:grid;justify-items:center;align-content:start;position:relative;line-height:1.35;gap:4px}
+.trail-star{
+  display:grid;place-items:center;width:64px;height:64px;border-radius:50%;margin-bottom:9px;
+  background:radial-gradient(circle at 34% 18%,#fff9d7,#ffcf52 55%,#f49141);
+  color:#fffdf1;font:42px/1 system-ui,sans-serif;text-shadow:0 2px 1px #c36b19;
+  box-shadow:inset 0 0 0 3px #fff3b4,inset 0 -6px 0 #dd823f,0 5px 0 #211d5e6b,0 0 28px #ffefb54a
+}
+.trail-stops b{font-weight:550;color:#ffeda4;font-size:clamp(18px,2.1vw,25px)}
+.trail-sky .map-note{font-size:16px;max-width:75ch;border-top:1px solid #ffffff40;padding-top:22px;color:#f0eafe}
+.event-intro{padding-top:clamp(48px,6vw,82px)}
+.event-intro p,.event-pair p{color:var(--muted)}
+.event-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.event-pair article{display:flex;align-items:center;gap:20px;background:var(--mint);padding:28px;border-radius:var(--radius);text-align:left}
+.event-pair article+article{background:var(--pink)}
+.event-pair img{width:24%;max-width:120px;transform:rotate(-9deg);filter:drop-shadow(0 9px 6px #25556021)}
+.event-pair article+article img{transform:rotate(10deg)}
+.event-pair h3{font-size:clamp(23px,2vw,27px);font-weight:550;line-height:1.2;margin:0 0 8px}
+.event-pair p{font-size:17px;text-wrap:pretty;line-height:1.45}
+@media(max-width:900px){
+  .event-pair article{flex-direction:column;gap:12px;text-align:center;padding:22px}
+  .event-pair img{width:80px}
+  .event-pair p{text-wrap:balance}
+  .trail-stops li{font-size:16px}
+}
+@media(max-width:680px){
+  .trail-stops{grid-template-columns:1fr 1fr;gap:24px 6px;margin:24px 0}
+  .trail-stops:before{display:none}
+  .trail-star{width:50px;height:50px;font-size:32px}
+  .trail-stops li{font-size:15px}
+  .reward-guide p{font-size:16px}
+  .event-pair{grid-template-columns:1fr;gap:14px;margin-top:22px}
+  .event-pair article{flex-direction:row;text-align:left;padding:20px 16px;border-radius:24px}
+  .event-pair img{width:22%}
+  .event-pair p{text-wrap:pretty}
+}
