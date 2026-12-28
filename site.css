@@ -423,14 +423,13 @@
 .hero-copy{text-wrap:balance}
 .feature-heading{text-align:center;margin:0 auto clamp(24px,3vw,38px);max-width:680px}
 .feature-heading p{margin:0;text-wrap:balance;font-size:clamp(17px,1.55vw,20px)}
-.feature-heading h2,.care-copy h2{margin:0 0 14px;text-wrap:balance}
-.feature-heading .small-label,.care-copy .small-label{margin-bottom:14px}
+.feature-heading h2{margin:0 0 14px;text-wrap:balance}
 .loop-feature{padding-block:0}
 .loop-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .loop-pair article{border-radius:var(--radius);overflow:hidden}
 .loop-pair article{padding:clamp(22px,3vw,40px);text-align:center}
 .loop-pair h3{font-size:clamp(26px,2.2vw,32px);font-weight:500;line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
-.loop-pair p,.care-copy p{margin:0;text-wrap:pretty}
+.loop-pair p{margin:0;text-wrap:pretty}
 .loop-circuit{background:linear-gradient(150deg,#183f52,#286678);color:#ffedb2}
 .loop-circuit p{color:#f3fff9}
 .loop-mosaic{background:linear-gradient(150deg,#ffe5e7,#ffedc5)}
@@ -438,23 +437,10 @@
 .scene-loop img,.scene-mosaic img{max-width:none;height:auto}
 .scene-loop img{width:111.43%;top:-58.3%;left:-5.72%}
 .scene-mosaic img{width:115%;top:-82%;left:-7.5%}
-.care-feature{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;border-top:1px solid var(--line);margin-top:clamp(40px,6vw,70px);padding-top:clamp(36px,5vw,66px)}
-.care-copy p+p{margin-top:14px}
-.care-pair{display:flex;align-items:center;padding:8% 3%;justify-content:center}
-.care-pair .game-scene{flex:0 0 53%;border:6px solid #fffaf1;border-radius:24%;box-shadow:0 12px 24px #4140561a}
-.scene-bath{transform:translateY(-9%) rotate(-8deg)}
-.scene-fruit{transform:translateY(9%) rotate(8deg);margin-left:-6%}
-.scene-fruit img{object-position:50% 46%}
-@media(max-width:1050px){
-  .care-feature{grid-template-columns:1fr;max-width:660px;gap:20px;text-align:center}
-  .care-pair{grid-row:1;width:min(100%,470px);padding-block:40px;margin:auto}
-}
 @media(max-width:700px){
   .loop-pair{grid-template-columns:1fr}
   .loop-pair .game-scene{width:min(77%,230px)}
-  .care-pair{padding-block:9%}
-  .care-pair .game-scene{border-width:4px}
-  .care-copy p,.loop-pair p{font-size:17px;text-wrap:balance}
+  .loop-pair p{font-size:17px;text-wrap:balance}
 }
 
 /* The same deck continues horizontally on phones. The two adventure scenes
