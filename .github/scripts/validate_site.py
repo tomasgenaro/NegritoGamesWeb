@@ -16,6 +16,8 @@ ASSETS = {
     "Fredoka.ttf", "OFL.txt", "app-store-icon.png", "card-back.webp", "card-menta.webp",
     "chest-daily-open.webp", "chest-weekly-open.webp", "negrito-puppy.webp",
     "sky-peach.webp", "sky-mint.webp", "sky-lavender.webp",
+    "scene-loop.png", "scene-mosaic.png", "scene-bath.png", "scene-fruit.png",
+    "scene-space.png", "scene-rescue.png",
     *(f"goal-{kind}.webp" for kind in ("free", "long_chain", "specials", "focus", "sort", "rush", "my_gummy", "days")),
     "google-play-wordmark.png", "my-gummy-static-poses.png", "negrito-games.png",
     "serviciotech-logo.png", "toony-gummy.png", "toony-icon.png",
